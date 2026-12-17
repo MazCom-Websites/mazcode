@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Agnieszka Prus — copywriter i ghostwriter z Warszawy. Teksty, które sprzedają, nie tylko się czytają.">
+  <title>Agnieszka Prus // The Editorial — Numer 12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --paper: #fafaf7;
+      --paper-2: #f4f2ed;
+      --ink: #0a0a0a;
+      --ink-2: #1c1917;
+      --red: #a8180f;
+      --red-deep: #7a1209;
+      --meta: #8b8680;
+      --rule: #d8d5cd;
+      --rule-hair: #ebe8df;
+
+      --ff-display: 'Fraunces', 'Times New Roman', serif;
+      --ff-body: 'Inter', -apple-system, system-ui, sans-serif;
+    }
+
+    ::selection { background: var(--red); color: var(--paper); }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--ff-body);
+      font-size: 16px;
+      line-height: 1.7;
+      font-feature-settings: "ss01", "cv11";
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    /* Fine paper grain */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+    hr.hair { border: 0; border-top: 1px solid var(--rule-hair); margin: 0; }
+    hr.thick { border: 0; border-top: 2px solid var(--ink); margin: 0; }
+
+    .meta {
+      font-family: var(--ff-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+    .meta-red { color: var(--red); }
+    .meta-ink { color: var(--ink); }
+
+    /* ========== MASTHEAD ========== */
+    .masthead {
+      padding: 22px 0 14px;
+      position: sticky;
+      top: 0;
+      background: rgba(250, 250, 247, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 100;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .masthead-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: baseline;
+      padding-bottom: 16px;
+    }
+    .masthead-top .left { justify-self: start; }
+    .masthead-top .right { justify-self: end; text-align: right; }
+
+    .masthead-title {
+      font-family: var(--ff-display);
+      font-variation-settings: "opsz" 144, "SOFT" 0;
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(48px, 9vw, 132px);
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      text-align: center;
+      margin: 18px 0 10px;
+      color: var(--ink);
+    }
+    .masthead-title .slash { color: var(--red); font-style: italic; }
+
+    .masthead-sub {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .masthead-nav {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 8px 0 2px;
+    }
+    .masthead-nav a {
+      font-family: var(--ff-body);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 6px 2px;
+      position: relative;
+      transition: color 200ms ease-out;
+    }
+    .masthead-nav a::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--red);
+      transform: translateX(-50%);
+      transition: width 240ms ease-out;
+    }
+    .masthead-nav a:hover { color: var(--red); }
+    .masthead-nav a:hover::after { width: 100%; }
+
+    /* ========== HERO ========== */
+    .hero {
+      padding: 88px 0 64px;
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .hero-head .dash { width: 40px; height: 1px; background: var(--red); display: inline-block; }
+
+    .hero h1 {
+      font-family: var(--ff-display);
+      font-variation-settings: "opsz" 144;
+      font-weight: 300;
+      font-size: clamp(44px, 7vw, 104px);
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 36px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 900;
+      color: var(--red);
+      font-variation-settings: "opsz" 144;
+    }
+
+    .hero-lead {
+      font-family: var(--ff-body);
+      font-size: 19px;
+      line-height: 1.72;
+      color: var(--ink-2);
+      max-width: 60ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-lead::first-letter {
+      font-family: var(--ff-display);
+      font-variation-settings: "opsz" 144;
+      font-weight: 900;
+      font-size: 92px;
+      float: left;
+      line-height: 0.82;
+      margin: 10px 14px 0 0;
+      color: var(--red);
+      font-style: italic;
+    }
+
+    .hero-byline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      max-width: 60ch;
+    }
+    .hero-byline-number {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+    }
+    .hero-byline-text {
+      font-size: 12px;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+      color: var(--meta);
+    }
+    .hero-byline-text strong { color: var(--ink); font-weight: 600; }
+
+    .hero-side {
+      padding: 4px 0 0 40px;
+      border-left: 1px solid var(--rule);
+    }
+    .hero-side .label { display: block; margin-bottom: 26px; }
+
+    .hero-stat {
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--rule-hair);
+    }
+    .hero-stat:last-child { border-bottom: 0; margin-bottom: 0; }
+    .hero-stat-value {
+      display: block;
+      font-family: var(--ff-display);
+      font-variation-settings: "opsz" 144;
+      font-style: italic;
+      font-weight: 900;
+      font-size: clamp(46px, 4.8vw, 68px);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .hero-stat-value .plus { color: var(--red); }
+    .hero-stat-label {
+      display: block;
+      margin-top: 8px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+
+    /* ========== PULL QUOTE ========== */
+    .pullquote-section {
+      padding: 120px 0;
+      text-align: center;
+      position: relative;
+    }
+    .pullquote {
+      max-width: 900px;
+      margin: 0 auto;
+      font-family: var(--ff-display);
+      font-variation-settings: "opsz" 144;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(28px, 4.4vw, 56px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      position: relative;
+    }
+    .pullquote::before {
+      content: '“';
+      font-family: var(--ff-display);
+      font-variation-settings: "opsz" 144;
+      font-weight: 900;
+      font-size: clamp(180px, 18vw, 320px);
+      line-height: 0.8;
+      color: var(--red);
+      position: absolute;
+      left: -20px;
+      top: -80px;
+      opacity: 0.14;
+      z-index: -1;
+    }
+    .pullquote em { color: var(--red); font-style: italic; }
+    .pullquote-attr {
+      margin-top: 36px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+    .pullquote-attr::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--red);
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+
+    /* ========== FEATURE IMAGE ========== */
+    .feature {
+      padding: 24px 0 80px;
+    }
+    .feature-plate {
+      width: 100%;
+      aspect-ratio: 21 / 9;
+      background:
+        radial-gradient(circle at 30% 50%, rgba(168, 24, 15, 0.08), transparent 60%),
+        linear-gradient(135deg, var(--paper-2), var(--paper));
+      border: 1px solid var(--rule);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .feature-plate::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid var(--rule-hair);
+      pointer-events: none;
+    }
+    .feature-plate-inner {
+      text-align: center;
+      font-family: var(--ff-display);
+      font-variation-settings: "opsz" 144;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(32px, 4vw, 56px);
+      color: var(--meta);
+      line-height: 1.1;
+      padding: 0 32px;
+    }
+    .feature-plate-inner .red { color: var(--red); font-weight: 900; }
+    .feature-caption {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 24px;
+      align-items: baseline;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .feature-caption .no {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--red);
+    }
+    .feature-caption .txt {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    /* ========== SERVICES ========== */
+    .services {
+      padding: 100px 0 80px;
+    }
+    .services-head {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: baseline;
+      gap: 24px;
+      margin-bottom: 56px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .services-head .center {
+      font-family: var(--ff-display);
+      font-variation-settings: "opsz" 144;
+      font-style: italic;
+      font-weight: 900;
+      font-size: clamp(40px, 6vw, 88px);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      text-align: center;
+    }
+    .services-head .center em { color: var(--red); }
+
+    .services-columns {
+      column-count: 3;
+      column-gap: 48px;
+      column-rule: 1px solid var(--rule-hair);
+    }
+    .service {
+      break-inside: avoid;
+      padding-bottom: 36px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--rule-hair);
+      display: block;
+    }
+    .service:last-child { border-bottom: 0; margin-bottom: 0; }
+
+    .service-no {
+      display: block;
+      font-family: var(--ff-display);
+      font-variation-settings: "opsz" 144;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 84px;
+      line-height: 0.8;
+      letter-spacing: -0.04em;
+      color: var(--red);
+      opacity: 0.22;
+      margin-bottom: 4px;
+    }
+    .service h3 {
+      font-family: var(--ff-display);
+      font-variation-settings: "opsz" 48;
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      margin: 2px 0 10px;
+      color: var(--ink);
+    }
+    .service h3 em { font-style: italic; color: var(--red); }
+    .service p {
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--ink-2);
+    }
+    .service-foot {
+      margin-top: 10px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--meta);
+      font-style: italic;
+    }
+    .service-foot sup {
+      color: var(--red);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    /* ========== STATS BAND ========== */
+    .stats {
+      margin: 80px 0 0;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 80px 0;
+      position: relative;
+    }
+    .stats .wrap { display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: end; }
+    .stats-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--red);
+      padding: 20px 0;
+      border-left: 1px solid rgba(250, 250, 247, 0.18);
+      padding-left: 14px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .stats-item { padding-right: 32px; border-right: 1px solid rgba(250, 250, 247, 0.14); }
+    .stats-item:last-child { border-right: 0; }
+    .stats-value {
+      display: block;
+      font-family: var(--ff-display);
+      font-variation-settings: "opsz" 144;
+      font-style: italic;
+      font-weight: 900;
+      font-size: clamp(56px, 8vw, 128px);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: var(--paper);
+    }
+    .stats-value .acc { color: var(--red); }
+    .stats-desc {
+      margin-top: 12px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(250, 250, 247, 0.55);
+    }
+
+    /* ========== CTA ========== */
+    .cta {
+      padding: 140px 0 120px;
+      text-align: center;
+      position: relative;
+    }
+    .cta::before, .cta::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 1px;
+      background: var(--red);
+    }
+    .cta::before { top: 48px; }
+    .cta::after { bottom: 48px; }
+
+    .cta-eyebrow {
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+    .cta h2 {
+      font-family: var(--ff-display);
+      font-variation-settings: "opsz" 144;
+      font-weight: 300;
+      font-size: clamp(44px, 6.2vw, 108px);
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+      margin-bottom: 32px;
+      color: var(--ink);
+    }
+    .cta h2 em {
+      font-style: italic;
+      font-weight: 900;
+      color: var(--red);
+    }
+    .cta-lead {
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      max-width: 560px;
+      margin: 0 auto 44px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--ff-body);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 22px 44px;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      position: relative;
+      transition: background 220ms ease-out, color 220ms ease-out, transform 220ms ease-out;
+      min-height: 44px;
+    }
+    .cta-btn svg { width: 16px; height: 16px; transition: transform 240ms ease-out; }
+    .cta-btn:hover { background: var(--red); color: var(--paper); border-color: var(--red); }
+    .cta-btn:hover svg { transform: translateX(6px); }
+    .cta-foot {
+      margin-top: 24px;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--meta);
+    }
+
+    /* ========== COLOPHON FOOTER ========== */
+    .footer {
+      border-top: 3px double var(--ink);
+      padding: 56px 0 32px;
+      background: var(--paper-2);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .footer-brand-title {
+      font-family: var(--ff-display);
+      font-variation-settings: "opsz" 144;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 52px;
+      line-height: 0.9;
+      letter-spacing: -0.035em;
+    }
+    .footer-brand-title .slash { color: var(--red); }
+    .footer-brand p {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      max-width: 48ch;
+    }
+    .footer-col h4 {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .footer-col p, .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.85;
+      text-decoration: none;
+    }
+    .footer-col a:hover { color: var(--red); }
+    .footer-colophon {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--meta);
+    }
+    .footer-colophon .center { text-align: center; }
+    .footer-colophon .right { text-align: right; }
+
+    /* ========== REVEAL ========== */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 800ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal.d1 { transition-delay: 80ms; }
+    .reveal.d2 { transition-delay: 160ms; }
+    .reveal.d3 { transition-delay: 240ms; }
+    .reveal.d4 { transition-delay: 320ms; }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; gap: 48px; }
+      .hero-side { padding: 36px 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+      .services-columns { column-count: 2; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 0 20px; }
+      .masthead-top { grid-template-columns: 1fr; text-align: center; gap: 6px; }
+      .masthead-top .left, .masthead-top .right { justify-self: center; text-align: center; }
+      .masthead-nav { gap: 20px; flex-wrap: wrap; }
+      .services-head { grid-template-columns: 1fr; text-align: center; }
+      .services-columns { column-count: 1; }
+      .stats .wrap { grid-template-columns: 1fr; gap: 32px; }
+      .stats-label { writing-mode: horizontal-tb; transform: none; border-left: 0; border-top: 1px solid rgba(250, 250, 247, 0.18); padding: 14px 0 0; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stats-item { border-right: 0; border-bottom: 1px solid rgba(250, 250, 247, 0.14); padding: 0 0 24px; }
+      .stats-item:last-child { border-bottom: 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-colophon { grid-template-columns: 1fr; text-align: center; }
+      .footer-colophon .center, .footer-colophon .right { text-align: center; }
+      .pullquote { padding: 0 16px; }
+      .pullquote::before { font-size: 180px; top: -50px; left: -8px; }
+      .hero-lead::first-letter { font-size: 72px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead-top">
+        <span class="meta meta-red left">Issue 12 · April 2026</span>
+        <span class="meta center">The Editorial</span>
+        <span class="meta right">Warszawa · PL</span>
+      </div>
+      <hr class="thick">
+      <h1 class="masthead-title">Agnieszka<span class="slash">·</span>Prus</h1>
+      <p class="masthead-sub"><span class="meta">Copywriter i ghostwriter — Warszawa, est. 2018</span></p>
+      <hr class="hair">
+      <nav aria-label="Główna nawigacja">
+        <ul class="masthead-nav">
+          <li><a href="#services">Usługi</a></li>
+          <li><a href="#quote">Manifest</a></li>
+          <li><a href="#stats">Portfolio</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <article class="hero-main">
+      <div class="hero-head reveal">
+        <span class="dash" aria-hidden="true"></span>
+        <span class="meta meta-red">Feature / 01 — Cover Story</span>
+      </div>
+      <h1 class="reveal d1">
+        Teksty, które<br>
+        <em>sprzedają</em> —<br>
+        nie tylko się czytają
+      </h1>
+      <p class="hero-lead reveal d2">
+        Każdy tekst zaczynam od pytania: co on ma osiągnąć? Nie piszę szablonów — tworzę opowieści, które sprzedają produkty, budują markę i zatrzymują czytelnika na stronie dłużej niż trzy sekundy. Łączę dziennikarstwo, psychologię reklamy i osiem lat pracy z polskimi markami premium. Efekt? Teksty, które czyta się do końca — i działają.
+      </p>
+      <div class="hero-byline reveal d3">
+        <span class="hero-byline-number">№ 01</span>
+        <div class="hero-byline-text">
+          Przez <strong>Agnieszkę Prus</strong> — copywriter &amp; ghostwriter<br>
+          Ilustracje: Studio Krzywa Kreska · Warszawa · 2026
+        </div>
+      </div>
+    </article>
+
+    <aside class="hero-side reveal d2">
+      <span class="meta meta-red label">In Numbers</span>
+
+      <div class="hero-stat">
+        <span class="hero-stat-value">180</span>
+        <span class="hero-stat-label">Zrealizowanych zleceń</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value"><span class="plus">+</span>142<span class="plus">%</span></span>
+        <span class="hero-stat-label">Średni wzrost CTR klientów</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">7</span>
+        <span class="hero-stat-label">Dni na kampanię</span>
+      </div>
+    </aside>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <!-- PULL QUOTE -->
+  <section class="pullquote-section wrap" id="quote">
+    <blockquote class="pullquote reveal">
+      Dobry tekst to nie <em>słowa</em> — to decyzja, którą podejmuje czytelnik w pierwszych trzech sekundach.
+    </blockquote>
+    <p class="pullquote-attr reveal d1">Manifest Agnieszki Prus</p>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <!-- FEATURE PLATE -->
+  <section class="feature wrap">
+    <div class="feature-plate reveal">
+      <div class="feature-plate-inner">
+        Od <span class="red">briefu</span><br>
+        do gotowego tekstu<br>
+        w <span class="red">7 dni</span>
+      </div>
+    </div>
+    <div class="feature-caption">
+      <span class="no">Fig. 01</span>
+      <p class="txt">Powyżej: proces pisarski w warszawskim studio Agnieszki Prus — od briefu z klientem po gotowy tekst w ręku redaktora. Każde słowo uzasadnione, każde zdanie przemyślane.</p>
+      <span class="meta">Agnieszka Prus · 2026</span>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services wrap" id="services">
+    <header class="services-head reveal">
+      <span class="meta meta-red">Spis treści</span>
+      <h2 class="center">Czym się <em>zajmuję</em></h2>
+      <span class="meta right" style="text-align:right;">Sześć rozdziałów</span>
+    </header>
+
+    <div class="services-columns">
+      <article class="service reveal">
+        <span class="service-no">I</span>
+        <h3>Strony WWW &amp; <em>landing page</em></h3>
+        <p>Kompletna zawartość strony: hero, oferta, CTA, mikrokopie, FAQ, stopka. Każde zdanie pracuje pod konwersję, każdy nagłówek testowany A/B.</p>
+        <p class="service-foot"><sup>1</sup> Benchmark CTR: +40% vs poprzednia wersja</p>
+      </article>
+
+      <article class="service reveal d1">
+        <span class="service-no">II</span>
+        <h3>Ghostwriting &amp; <em>książki biznesowe</em></h3>
+        <p>Piszę książki jako ghostwriter dla przedsiębiorców, ekspertów i prelegentów. Od pomysłu po gotowy manuskrypt — 4-8 miesięcy.</p>
+        <p class="service-foot"><sup>2</sup> Dwie wydane premiery w top 10 Empik</p>
+      </article>
+
+      <article class="service reveal d2">
+        <span class="service-no">III</span>
+        <h3>Artykuły &amp; <em>content SEO</em></h3>
+        <p>Długie formy blogowe oparte o research słów kluczowych, intencję wyszukiwania i E-E-A-T. Teksty, które rankują — i konwertują.</p>
+      </article>
+
+      <article class="service reveal">
+        <span class="service-no">IV</span>
+        <h3>Strategia marki &amp; <em>tone of voice</em></h3>
+        <p>Manifesty, brandbooki tekstowe, definicje tone of voice. Spójna narracja od posta na Instagramie po umowy prawne.</p>
+        <p class="service-foot"><sup>3</sup> Audyt języka w cenie każdego projektu</p>
+      </article>
+
+      <article class="service reveal d1">
+        <span class="service-no">V</span>
+        <h3>Scenariusze &amp; <em>storytelling</em></h3>
+        <p>Scenariusze reklamowe, wideo marketingowe, prezentacje sprzedażowe. Napięcie, postać, transformacja — w trzy minuty.</p>
+      </article>
+
+      <article class="service reveal d2">
+        <span class="service-no">VI</span>
+        <h3>Redakcja &amp; <em>korekta</em></h3>
+        <p>Profesjonalna redakcja tekstów, korekta językowa, dopracowanie stylu. Dla wydawców, autorów i działów marketingu.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <section class="stats" id="stats">
+    <div class="wrap">
+      <span class="stats-label">Portfolio · 2018—2026</span>
+      <div class="stats-grid">
+        <div class="stats-item reveal">
+          <span class="stats-value">180</span>
+          <span class="stats-desc">Zrealizowanych zleceń</span>
+        </div>
+        <div class="stats-item reveal d1">
+          <span class="stats-value"><span class="acc">+</span>142<span class="acc">%</span></span>
+          <span class="stats-desc">Średni wzrost CTR</span>
+        </div>
+        <div class="stats-item reveal d2">
+          <span class="stats-value">7<span class="acc">.</span></span>
+          <span class="stats-desc">Dni na kampanię</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta wrap" id="contact">
+    <span class="meta meta-red cta-eyebrow">— Zakończenie —</span>
+    <h2 class="reveal">Napisz do mnie<br>o <em>swoim projekcie</em></h2>
+    <p class="cta-lead reveal d1">Każdą współpracę zaczynam od bezpłatnej 30-minutowej rozmowy. Napisz — odpowiadam w ciągu 24 godzin.</p>
+    <a href="mailto:kontakt@agnieszkaprus.pl" class="cta-btn reveal d2" aria-label="Umów konsultację">
+      Umów konsultację
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <p class="cta-foot reveal d3">kontakt@agnieszkaprus.pl · Warszawa, Polska</p>
+  </section>
+
+  <!-- COLOPHON / FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="footer-brand-title">Agnieszka<span class="slash">·</span>Prus</h3>
+          <p>Copywriter i ghostwriter z Warszawy. Piszę teksty, które sprzedają, książki pod cudzym nazwiskiem i artykuły dla polskich marek premium.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:kontakt@agnieszkaprus.pl">kontakt@agnieszkaprus.pl</a>
+          <p>Warszawa, Polska</p>
+          <p>NIP: 000-000-00-00</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="#services">Usługi</a>
+          <a href="#quote">Filozofia</a>
+          <a href="#stats">Portfolio</a>
+          <a href="#contact">Kontakt</a>
+        </div>
+      </div>
+      <div class="footer-colophon">
+        <span>© 2026 Agnieszka Prus</span>
+        <span class="center">Numer 12 · Kwiecień 2026</span>
+        <span class="right">Set in Fraunces &amp; Inter</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palmy &amp; Piasek — Biuro Podróży Dalekich</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #fff8f0;
+      --ink: #0a0a0a;
+      --fuchsia: #ff006e;
+      --mango: #ffbe0b;
+      --sunset: #fb5607;
+      --mint: #06d6a0;
+      --azure: #3a86ff;
+      --cream-soft: #fdf1e0;
+    }
+
+    ::selection { background: var(--mango); color: var(--ink); }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: 'Figtree', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    .display {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    /* ====== FOCUS RINGS ====== */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* ====== TOP BAR ====== */
+    .topbar {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 0.9rem 0;
+      font-size: 0.82rem;
+      overflow: hidden;
+      white-space: nowrap;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .topbar-track {
+      display: inline-flex;
+      gap: 3rem;
+      padding-left: 100%;
+      animation: marquee 32s linear infinite;
+    }
+    .topbar-track span { display: inline-flex; align-items: center; gap: 1rem; }
+    .topbar-track em {
+      color: var(--mango);
+      font-style: normal;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ====== NAVBAR ====== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--cream);
+      border-bottom: 3px solid var(--ink);
+      padding: 1.1rem 0;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.85rem;
+      text-decoration: none;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo em {
+      color: var(--fuchsia);
+      font-style: italic;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      padding: 0.4rem 0;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      height: 3px;
+      background: var(--fuchsia);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease-out;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* ====== HERO ====== */
+    .hero {
+      padding: clamp(3rem, 7vw, 6rem) 0 clamp(5rem, 9vw, 8rem);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--mint);
+      color: var(--ink);
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      transform: rotate(-2deg);
+      margin-bottom: 2rem;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--ink);
+      border-radius: 50%;
+    }
+    .hero h1.display {
+      font-size: clamp(3rem, 8.5vw, 6.8rem);
+      line-height: 0.92;
+      margin-bottom: 1.8rem;
+    }
+    .hero h1 .row1 { display: block; color: var(--ink); }
+    .hero h1 .row2 { display: block; color: var(--fuchsia); font-style: italic; }
+    .hero h1 .row3 {
+      display: inline-block;
+      color: var(--cream);
+      background: var(--sunset);
+      padding: 0 0.4em;
+      transform: rotate(-1deg);
+      margin-top: 0.1em;
+    }
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+      color: #333;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-fuchsia, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Figtree', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 1.05rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 3px solid var(--ink);
+      transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+      min-height: 48px;
+      cursor: pointer;
+    }
+    .btn-fuchsia {
+      background: linear-gradient(135deg, var(--fuchsia) 0%, var(--sunset) 100%);
+      color: var(--cream);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .btn-outline {
+      background: var(--cream);
+      color: var(--ink);
+      box-shadow: 6px 6px 0 var(--azure);
+    }
+    .btn-fuchsia:hover, .btn-outline:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+    .btn-outline:hover { box-shadow: 8px 8px 0 var(--azure); }
+    .btn-fuchsia svg, .btn-outline svg {
+      width: 20px; height: 20px;
+    }
+
+    /* Hero collage */
+    .hero-collage {
+      position: relative;
+      aspect-ratio: 1;
+      min-height: 360px;
+    }
+    .collage-shape {
+      position: absolute;
+      border: 3px solid var(--ink);
+    }
+    .collage-a {
+      top: 0; left: 10%;
+      width: 58%; aspect-ratio: 1;
+      background: var(--mango);
+      border-radius: 999px;
+      box-shadow: 10px 10px 0 var(--ink);
+      transform: rotate(-5deg);
+      animation: float 6s ease-in-out infinite;
+    }
+    .collage-b {
+      top: 22%; right: 4%;
+      width: 52%; aspect-ratio: 1;
+      background: var(--azure);
+      border-radius: 36% 64% 52% 48% / 48% 42% 58% 52%;
+      box-shadow: -10px 10px 0 var(--ink);
+      transform: rotate(4deg);
+      animation: float 7s ease-in-out infinite 0.8s;
+    }
+    .collage-c {
+      bottom: 2%; left: 2%;
+      width: 44%; aspect-ratio: 1;
+      background: var(--mint);
+      box-shadow: 10px -10px 0 var(--ink);
+      transform: rotate(6deg);
+      animation: float 5.5s ease-in-out infinite 1.5s;
+    }
+    .collage-c svg {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60%;
+      color: var(--ink);
+    }
+    @keyframes float {
+      0%, 100% { transform: rotate(var(--r, 0deg)) translateY(0); }
+      50% { transform: rotate(var(--r, 0deg)) translateY(-12px); }
+    }
+    .collage-a { --r: -5deg; }
+    .collage-b { --r: 4deg; }
+    .collage-c { --r: 6deg; }
+
+    .hero-sticker {
+      position: absolute;
+      top: -15px; right: -10px;
+      width: 120px; height: 120px;
+      background: var(--fuchsia);
+      color: var(--cream);
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.15;
+      transform: rotate(12deg);
+      box-shadow: 5px 5px 0 var(--ink);
+      z-index: 3;
+      padding: 0.6rem;
+    }
+
+    /* ====== LEAVES (decorative) ====== */
+    .leaf {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .leaf-1 { top: 40px; left: -60px; width: 220px; color: var(--mint); opacity: 0.55; transform: rotate(-20deg); }
+    .leaf-2 { bottom: -40px; right: -40px; width: 260px; color: var(--sunset); opacity: 0.4; transform: rotate(35deg); }
+
+    /* ====== SQUIGGLE DIVIDER ====== */
+    .squiggle-wrap {
+      padding: 1.2rem 0;
+      overflow: hidden;
+    }
+    .squiggle-wrap svg {
+      display: block;
+      width: 100%;
+      height: 36px;
+      color: var(--ink);
+    }
+
+    /* ====== SERVICES ====== */
+    .services {
+      background: var(--mango);
+      border-top: 3px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
+      padding: clamp(4rem, 8vw, 7rem) 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .services::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 260px; height: 260px;
+      background: var(--fuchsia);
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      opacity: 0.9;
+    }
+    .services::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 200px; height: 200px;
+      background: var(--azure);
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      opacity: 0.9;
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 2rem;
+      margin-bottom: 4rem;
+      position: relative;
+      z-index: 2;
+    }
+    .section-tag {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .section-tag::before {
+      content: '';
+      width: 36px; height: 3px;
+      background: var(--ink);
+    }
+    .section-title {
+      font-size: clamp(2.5rem, 6vw, 4.4rem);
+      line-height: 0.96;
+      color: var(--ink);
+      max-width: 720px;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--fuchsia);
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--ink);
+      max-width: 340px;
+      font-weight: 500;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      position: relative;
+      z-index: 2;
+    }
+    .svc-card {
+      background: var(--cream);
+      border: 3px solid var(--ink);
+      border-radius: 26px;
+      padding: 2.2rem 2rem;
+      position: relative;
+      transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+    }
+    .svc-card:nth-child(1) { transform: rotate(-1.8deg); box-shadow: 8px 8px 0 var(--fuchsia), 8px 8px 0 1px var(--ink); }
+    .svc-card:nth-child(2) { transform: rotate(1.4deg); box-shadow: 8px 8px 0 var(--azure), 8px 8px 0 1px var(--ink); }
+    .svc-card:nth-child(3) { transform: rotate(-1deg); box-shadow: 8px 8px 0 var(--mint), 8px 8px 0 1px var(--ink); }
+    .svc-card:nth-child(4) { transform: rotate(1.2deg); box-shadow: 8px 8px 0 var(--sunset), 8px 8px 0 1px var(--ink); }
+    .svc-card:nth-child(5) { transform: rotate(-1.4deg); box-shadow: 8px 8px 0 var(--mango), 8px 8px 0 1px var(--ink); }
+    .svc-card:nth-child(6) { transform: rotate(1deg); box-shadow: 8px 8px 0 var(--fuchsia), 8px 8px 0 1px var(--ink); }
+    .svc-card:hover {
+      transform: rotate(0deg) translate(-2px, -2px);
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+    .svc-icon {
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      border: 2.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.3rem;
+      color: var(--ink);
+    }
+    .svc-icon svg { width: 28px; height: 28px; }
+    .svc-card:nth-child(1) .svc-icon { background: var(--fuchsia); color: var(--cream); }
+    .svc-card:nth-child(2) .svc-icon { background: var(--azure); color: var(--cream); }
+    .svc-card:nth-child(3) .svc-icon { background: var(--mint); }
+    .svc-card:nth-child(4) .svc-icon { background: var(--sunset); color: var(--cream); }
+    .svc-card:nth-child(5) .svc-icon { background: var(--mango); }
+    .svc-card:nth-child(6) .svc-icon { background: var(--ink); color: var(--mango); }
+    .svc-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.55rem;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+      line-height: 1.1;
+    }
+    .svc-card p {
+      font-size: 0.94rem;
+      color: #444;
+      line-height: 1.65;
+    }
+
+    /* ====== STATS ====== */
+    .stats {
+      padding: clamp(4rem, 8vw, 7rem) 0;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .stat-bubble {
+      text-align: center;
+      position: relative;
+    }
+    .stat-circle {
+      width: 240px;
+      max-width: 80%;
+      aspect-ratio: 1;
+      margin: 0 auto 1.4rem;
+      border-radius: 50%;
+      border: 4px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      line-height: 1;
+      color: var(--ink);
+      position: relative;
+      transition: transform 0.3s ease-out;
+    }
+    .stat-bubble:hover .stat-circle {
+      transform: scale(1.04) rotate(-3deg);
+    }
+    .stat-bubble:nth-child(1) .stat-circle { background: var(--fuchsia); color: var(--cream); box-shadow: 10px 10px 0 var(--ink); }
+    .stat-bubble:nth-child(2) .stat-circle { background: var(--mint); box-shadow: 10px 10px 0 var(--ink); }
+    .stat-bubble:nth-child(3) .stat-circle { background: var(--azure); color: var(--cream); box-shadow: 10px 10px 0 var(--ink); }
+    .stat-bubble::before {
+      content: '';
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 24px; height: 24px;
+      background: var(--mango);
+      border: 3px solid var(--ink);
+      z-index: 1;
+    }
+    .stat-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    /* ====== CTA ====== */
+    .cta {
+      background: var(--ink);
+      color: var(--cream);
+      padding: clamp(5rem, 10vw, 8rem) 0;
+      position: relative;
+      overflow: hidden;
+      border-top: 3px solid var(--ink);
+    }
+    .cta::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255, 0, 110, 0.35) 0%, transparent 60%);
+      top: -200px; left: -200px;
+      filter: blur(10px);
+    }
+    .cta::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(251, 86, 7, 0.35) 0%, transparent 60%);
+      bottom: -200px; right: -200px;
+      filter: blur(10px);
+    }
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .cta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      background: var(--mango);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 2.5px solid var(--cream);
+      margin-bottom: 1.8rem;
+    }
+    .cta h2.display {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      line-height: 0.98;
+      margin-bottom: 1.5rem;
+    }
+    .cta h2 em {
+      color: var(--mango);
+      font-style: italic;
+      display: inline-block;
+      transform: rotate(-2deg);
+    }
+    .cta-sub {
+      font-size: 1.12rem;
+      color: rgba(255, 248, 240, 0.8);
+      max-width: 520px;
+      margin: 0 auto 2.8rem;
+      line-height: 1.75;
+    }
+    .cta .btn-fuchsia {
+      background: var(--mango);
+      color: var(--ink);
+      border-color: var(--cream);
+      box-shadow: 6px 6px 0 var(--cream);
+      font-size: 1.05rem;
+      padding: 1.15rem 2.4rem;
+    }
+    .cta .btn-fuchsia:hover {
+      box-shadow: 8px 8px 0 var(--cream);
+    }
+
+    /* ====== FOOTER ====== */
+    .footer {
+      background: var(--cream);
+      color: var(--ink);
+      padding: 3rem 0 1.8rem;
+      border-top: 3px solid var(--ink);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+    .footer-brand em { color: var(--fuchsia); font-style: italic; }
+    .footer-note {
+      font-size: 0.88rem;
+      color: #555;
+      max-width: 260px;
+    }
+    .footer-col h5 {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.5rem; }
+    .footer-col a {
+      font-size: 0.9rem;
+      color: #444;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-col a:hover { color: var(--fuchsia); }
+    .footer-copy {
+      border-top: 2px dashed var(--ink);
+      padding-top: 1.2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #555;
+    }
+
+    /* ====== REVEAL ====== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal.on { opacity: 1; transform: translateY(0); }
+    .reveal.d1 { transition-delay: 0.08s; }
+    .reveal.d2 { transition-delay: 0.16s; }
+    .reveal.d3 { transition-delay: 0.24s; }
+    .reveal.d4 { transition-delay: 0.32s; }
+    .reveal.d5 { transition-delay: 0.4s; }
+    .reveal.d6 { transition-delay: 0.48s; }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-collage { min-height: 320px; max-width: 440px; margin: 0 auto; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .topbar { font-size: 0.72rem; }
+      .nav-links { display: none; }
+      .section-head { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .svc-card { transform: rotate(0) !important; }
+      .stats-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-sticker { width: 95px; height: 95px; font-size: 0.85rem; }
+    }
+    @media (max-width: 640px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero h1 .row3 { font-size: 0.85em; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP MARQUEE -->
+  <div class="topbar" role="banner">
+    <div class="topbar-track" aria-hidden="true">
+      <span>Zanzibar <em>&diams;</em> Bali</span>
+      <span>Malediwy <em>&diams;</em> Kostaryka</span>
+      <span>Wolne terminy na <em>&diams;</em> lato 2026</span>
+      <span>Oddzwaniamy w 24h <em>&diams;</em> po zapytaniu</span>
+      <span>Bali <em>&diams;</em> Zanzibar</span>
+      <span>Malediwy <em>&diams;</em> Wolne terminy 2026</span>
+      <span>Egzotyka <em>&diams;</em> Wczasy all inclusive</span>
+      <span>Wymarzona podroz <em>&diams;</em> od 2015 roku</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Glowna nawigacja">
+    <div class="wrap nav-inner">
+      <a href="#" class="nav-logo">Palmy<em>&amp;Piasek</em></a>
+      <ul class="nav-links">
+        <li><a href="#uslugi">Uslugi</a></li>
+        <li><a href="#wyniki">Wyniki</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <!-- Decorative leaves -->
+    <svg class="leaf leaf-1" viewBox="0 0 200 200" aria-hidden="true" fill="currentColor">
+      <path d="M100 20 C 150 20 180 60 180 110 C 180 160 140 180 100 180 C 60 180 20 160 20 110 C 20 60 50 20 100 20 Z M 100 20 L 100 180 M 100 60 L 150 80 M 100 60 L 50 80 M 100 100 L 160 120 M 100 100 L 40 120 M 100 140 L 150 155 M 100 140 L 50 155" stroke="currentColor" stroke-width="3" fill="none"/>
+    </svg>
+    <svg class="leaf leaf-2" viewBox="0 0 200 200" aria-hidden="true" fill="currentColor">
+      <path d="M180 20 C 170 90 130 150 30 180 C 90 150 140 110 170 40 M 100 100 C 120 95 145 80 165 55 M 70 130 C 100 120 135 100 160 70" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-badge reveal">Biuro podróży od 2015</div>
+        <h1 class="display reveal d1">
+          <span class="row1">Planujemy podroze,</span>
+          <span class="row2">o ktorych bedziesz</span>
+          <span class="row3">opowiadac lata</span>
+        </h1>
+        <p class="hero-sub reveal d2">
+          Palmy &amp; Piasek to biuro podrozy specjalizujace sie w dalekich kierunkach. Azja, Ameryka, Afryka &mdash; podroze szyte na miare.
+        </p>
+        <div class="hero-ctas reveal d3">
+          <a href="#kontakt" class="btn-fuchsia">
+            Zacznijmy razem
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#uslugi" class="btn-outline">
+            Co robimy?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-collage reveal d2" aria-hidden="true">
+        <div class="collage-shape collage-a"></div>
+        <div class="collage-shape collage-b"></div>
+        <div class="collage-shape collage-c">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+        </div>
+        <div class="hero-sticker">Lato<br>2026</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SQUIGGLE -->
+  <div class="squiggle-wrap" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <path d="M 0 20 Q 50 0 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20"/>
+    </svg>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="uslugi">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-tag reveal">Co robimy</div>
+          <h2 class="display section-title reveal d1">
+            Gdzie <em>jezdzimy najchetniej</em>
+          </h2>
+        </div>
+        <p class="section-desc reveal d2">
+          Od pierwszego zdjecia na Instagramie do powrotu z bagazem wspomnien.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="svc-card reveal d1">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Bali &amp; Indonezja</h3>
+          <p>Jogiczne retraty, serfowanie w Canggu, trekkingi na Rinjani. 10-14 dni.</p>
+        </article>
+        <article class="svc-card reveal d2">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </div>
+          <h3>Zanzibar &amp; Tanzania</h3>
+          <p>Safari w Serengeti, biala plaza w Nungwi, snorkeling na Mnemba. 12 dni.</p>
+        </article>
+        <article class="svc-card reveal d3">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3>Kostaryka &amp; Panama</h3>
+          <p>Pura vida, dzungle Osa, plaze na Pacyfiku. 14 dni survivalu i chillu.</p>
+        </article>
+        <article class="svc-card reveal d4">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          </div>
+          <h3>Maroko &amp; Sahara</h3>
+          <p>Marrakesz, Fez, noc pod gwiazdami na wydmach Erg Chebbi. 8-10 dni.</p>
+        </article>
+        <article class="svc-card reveal d5">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 6.9 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
+          </div>
+          <h3>Japonia wiosenna</h3>
+          <p>Sakura w Kioto, Tokio, gorace zrodla w Hakone. Kulinarnie i kulturowo.</p>
+        </article>
+        <article class="svc-card reveal d6">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 7h6l-9 13 3-10H5l8-10z"/></svg>
+          </div>
+          <h3>Maledivy deluxe</h3>
+          <p>Wille nad wodą, prywatni szefowie kuchni, nurkowanie z rekinami.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" id="wyniki">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-tag reveal">Wyniki</div>
+          <h2 class="display section-title reveal d1">
+            Liczby mowia <em>same za siebie</em>
+          </h2>
+        </div>
+        <p class="section-desc reveal d2">
+          Setki zadowolonych podroznikow. Tysiace kilometrow. Kazda podroz to nowa historia.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-bubble reveal d1">
+          <div class="stat-circle">1800+</div>
+          <div class="stat-label">Szczesliwych klientow</div>
+        </div>
+        <div class="stat-bubble reveal d2">
+          <div class="stat-circle">42</div>
+          <div class="stat-label">Krajow w ofercie</div>
+        </div>
+        <div class="stat-bubble reveal d3">
+          <div class="stat-circle">11 lat</div>
+          <div class="stat-label">Na rynku turystyki</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SQUIGGLE -->
+  <div class="squiggle-wrap" style="background: var(--ink); color: var(--mango);" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <path d="M 0 20 Q 50 40 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20"/>
+    </svg>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta" id="kontakt">
+    <div class="wrap">
+      <div class="cta-inner">
+        <div class="cta-badge reveal">Bezplatne planowanie</div>
+        <h2 class="display reveal d1">
+          Masz marzenie? <em>Zabierzmy Cie tam!</em>
+        </h2>
+        <p class="cta-sub reveal d2">
+          Opowiedz nam, gdzie chcesz pojechac i kiedy. Zaproponujemy program w ciagu 48 godzin.
+        </p>
+        <a href="mailto:biuro@palmy-piasek.pl" class="btn-fuchsia reveal d3">
+          Napisz do nas
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Palmy<em>&amp;Piasek</em></div>
+          <p class="footer-note">Biuro podrozy dalekich z Warszawy. Azja, Afryka, Ameryka &mdash; szyte na miare.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Nawigacja</h5>
+          <ul>
+            <li><a href="#">Projekty</a></li>
+            <li><a href="#">Uslugi</a></li>
+            <li><a href="#">Kontakt</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Kontakt</h5>
+          <ul>
+            <li><a href="mailto:biuro@palmy-piasek.pl">biuro@palmy-piasek.pl</a></li>
+            <li><a href="#">Warszawa, Polska</a></li>
+            <li><a href="#">+48 500 000 000</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Social</h5>
+          <ul>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2026 Palmy &amp; Piasek. Biuro podrozy z Warszawy. TOI nr 34812.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var reveals = document.querySelectorAll('.reveal');
+      if (!reveals.length || !('IntersectionObserver' in window)) {
+        reveals.forEach(function(el) { el.classList.add('on'); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('on');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+      reveals.forEach(function(el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

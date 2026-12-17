@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introligatornia Papier &amp; Nitka — Rekodzielo Druku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --paper: #fdf8f0;
+      --paper-2: #f8f1e3;
+      --paper-3: #f2e8d5;
+      --ink: #2a1f15;
+      --ink-soft: rgba(42, 31, 21, 0.65);
+      --ink-mute: rgba(42, 31, 21, 0.45);
+      --red: #e85a4f;
+      --ochre: #f4b942;
+      --leaf: #7cb342;
+      --lavender: #6c5ce7;
+      --shadow-1: 0 2px 4px rgba(42, 31, 21, 0.08);
+      --shadow-2: 0 8px 20px rgba(42, 31, 21, 0.1);
+      --shadow-3: 0 20px 40px rgba(42, 31, 21, 0.12);
+    }
+
+    ::selection { background: var(--ochre); color: var(--ink); }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: 'Nunito', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.75;
+      font-weight: 500;
+      position: relative;
+    }
+
+    /* Paper grain */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    .display {
+      font-family: 'Fraunces', Georgia, serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .display-light {
+      font-family: 'Fraunces', Georgia, serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 300;
+    }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+      position: relative;
+      z-index: 2;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+    }
+
+    /* ====== NAV ====== */
+    .nav {
+      padding: 1.5rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 248, 240, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(42, 31, 21, 0.08);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 900;
+      font-size: 1.7rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-logo-dot {
+      display: inline-block;
+      width: 14px; height: 14px;
+      background: var(--red);
+      border-radius: 50%;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -4px;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease-out;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* ====== HERO ====== */
+    .hero {
+      padding: clamp(4rem, 9vw, 8rem) 0 clamp(5rem, 10vw, 9rem);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 480px; height: 480px;
+      background: var(--ochre);
+      border-radius: 50%;
+      top: -160px;
+      right: -140px;
+      opacity: 0.25;
+      filter: blur(2px);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 360px; height: 360px;
+      background: var(--leaf);
+      border-radius: 50%;
+      bottom: -120px;
+      left: -120px;
+      opacity: 0.18;
+      filter: blur(2px);
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+    }
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.8rem;
+    }
+    .hero-label::before {
+      content: '';
+      width: 40px; height: 2px;
+      background: var(--red);
+    }
+    .hero h1.display {
+      font-size: clamp(3rem, 8.5vw, 6.5rem);
+      line-height: 0.92;
+      margin-bottom: 1.8rem;
+      color: var(--ink);
+    }
+    .hero h1 .row1 { display: block; font-weight: 300; }
+    .hero h1 .row2 {
+      display: block;
+      font-style: italic;
+      color: var(--red);
+      font-weight: 700;
+      position: relative;
+    }
+    .hero h1 .row2 svg {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: -0.15em;
+      width: 100%;
+      height: 0.22em;
+      color: var(--ochre);
+    }
+    .hero h1 .row3 { display: block; font-weight: 300; }
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+      color: var(--ink-soft);
+      max-width: 500px;
+      margin-bottom: 2.8rem;
+      line-height: 1.75;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+      min-height: 48px;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: var(--shadow-2);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-3);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+    }
+    .btn-secondary:hover {
+      background: var(--ink);
+      color: var(--paper);
+      transform: translateY(-3px);
+    }
+    .btn-primary svg, .btn-secondary svg { width: 18px; height: 18px; }
+
+    /* Paper stack collage */
+    .paper-stack {
+      position: relative;
+      aspect-ratio: 0.95;
+      min-height: 380px;
+    }
+    .paper-layer {
+      position: absolute;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: var(--shadow-2);
+      padding: 1.8rem;
+    }
+    .paper-layer.l1 {
+      top: 4%; left: 6%;
+      width: 78%; height: 75%;
+      background: var(--ochre);
+      transform: rotate(-5deg);
+      z-index: 1;
+    }
+    .paper-layer.l2 {
+      top: 10%; right: 2%;
+      width: 72%; height: 70%;
+      background: var(--leaf);
+      transform: rotate(4deg);
+      z-index: 2;
+    }
+    .paper-layer.l3 {
+      bottom: 2%; left: 10%;
+      width: 82%; height: 62%;
+      background: #fff;
+      border: 1px solid var(--paper-3);
+      transform: rotate(-2deg);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .paper-layer.l3 .big-num {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 900;
+      font-size: clamp(3rem, 7vw, 5.2rem);
+      color: var(--ink);
+      line-height: 0.9;
+      font-style: italic;
+    }
+    .paper-layer.l3 .sub {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .paper-layer.l3 .line {
+      height: 3px;
+      background: var(--red);
+      width: 60%;
+      border-radius: 2px;
+      margin: 0.5rem 0;
+    }
+    /* washi tape */
+    .tape {
+      position: absolute;
+      width: 130px; height: 28px;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--ochre) 0 10px,
+        #e6a833 10px 20px
+      );
+      opacity: 0.75;
+      box-shadow: 0 2px 6px rgba(42, 31, 21, 0.15);
+    }
+    .tape.t1 { top: -8px; left: 40%; transform: rotate(3deg); z-index: 4; }
+    .tape.t2 { bottom: 8%; right: -14px; width: 90px; height: 22px; transform: rotate(80deg); z-index: 5; background: repeating-linear-gradient(45deg, var(--red) 0 10px, #c9483e 10px 20px); }
+
+    /* ====== HAND-DRAWN DIVIDER ====== */
+    .divider {
+      padding: 1rem 0;
+      overflow: hidden;
+    }
+    .divider svg {
+      display: block;
+      width: 100%;
+      height: 42px;
+      color: var(--ink);
+    }
+
+    /* ====== SECTION HEADER ====== */
+    .sec-head {
+      max-width: 720px;
+      margin-bottom: 4rem;
+    }
+    .sec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.2rem;
+    }
+    .sec-label::before {
+      content: '';
+      width: 40px; height: 2px;
+      background: var(--red);
+    }
+    .sec-title {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 1;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+    .sec-title em {
+      font-style: italic;
+      color: var(--red);
+      font-weight: 900;
+    }
+    .sec-sub {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+
+    /* ====== SERVICES ====== */
+    .services {
+      padding: clamp(5rem, 10vw, 8rem) 0;
+      background: var(--paper-2);
+      position: relative;
+    }
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+    .svc-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 2.2rem 2rem;
+      position: relative;
+      box-shadow:
+        0 2px 4px rgba(42, 31, 21, 0.06),
+        0 8px 16px rgba(42, 31, 21, 0.06),
+        0 20px 40px rgba(42, 31, 21, 0.04);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .svc-card:nth-child(3n+1) { transform: rotate(-1.2deg); }
+    .svc-card:nth-child(3n+2) { transform: rotate(0.8deg); }
+    .svc-card:nth-child(3n+3) { transform: rotate(-0.5deg); }
+    .svc-card:hover {
+      transform: rotate(0deg) translateY(-6px);
+      box-shadow:
+        0 4px 8px rgba(42, 31, 21, 0.08),
+        0 16px 32px rgba(42, 31, 21, 0.08),
+        0 40px 80px rgba(42, 31, 21, 0.06);
+    }
+    /* Ribbon accent */
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 2rem; right: 2rem;
+      height: 4px;
+      border-radius: 0 0 4px 4px;
+    }
+    .svc-card:nth-child(1)::before { background: var(--red); }
+    .svc-card:nth-child(2)::before { background: var(--ochre); }
+    .svc-card:nth-child(3)::before { background: var(--leaf); }
+    .svc-card:nth-child(4)::before { background: var(--lavender); }
+    .svc-card:nth-child(5)::before { background: var(--red); }
+    .svc-card:nth-child(6)::before { background: var(--ochre); }
+
+    .svc-num {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 2.6rem;
+      color: var(--ink-mute);
+      line-height: 0.8;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .svc-icon {
+      width: 54px; height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.3rem;
+      background: var(--paper-2);
+    }
+    .svc-icon svg { width: 26px; height: 26px; color: var(--ink); }
+    .svc-card:nth-child(1) .svc-icon { background: #ffe1de; }
+    .svc-card:nth-child(1) .svc-icon svg { color: var(--red); }
+    .svc-card:nth-child(2) .svc-icon { background: #fce8c2; }
+    .svc-card:nth-child(2) .svc-icon svg { color: #c9911a; }
+    .svc-card:nth-child(3) .svc-icon { background: #d9ecbe; }
+    .svc-card:nth-child(3) .svc-icon svg { color: #5a8730; }
+    .svc-card:nth-child(4) .svc-icon { background: #dfdbf7; }
+    .svc-card:nth-child(4) .svc-icon svg { color: var(--lavender); }
+    .svc-card:nth-child(5) .svc-icon { background: #ffe1de; }
+    .svc-card:nth-child(5) .svc-icon svg { color: var(--red); }
+    .svc-card:nth-child(6) .svc-icon { background: #fce8c2; }
+    .svc-card:nth-child(6) .svc-icon svg { color: #c9911a; }
+
+    .svc-card h3 {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 700;
+      font-size: 1.45rem;
+      line-height: 1.1;
+      margin-bottom: 0.7rem;
+      color: var(--ink);
+    }
+    .svc-card p {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+
+    /* ====== STATS POSTCARDS ====== */
+    .stats {
+      padding: clamp(5rem, 10vw, 8rem) 0;
+      background: var(--paper);
+      position: relative;
+    }
+    .stats::before, .stats::after {
+      content: '';
+      position: absolute;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+    .stats::before { background: var(--lavender); top: 20%; left: 5%; }
+    .stats::after { background: var(--ochre); bottom: 15%; right: 8%; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .postcard {
+      background: #fff;
+      padding: 2.6rem 2.2rem;
+      border-radius: 10px;
+      border: 1px solid var(--paper-3);
+      box-shadow:
+        0 2px 4px rgba(42, 31, 21, 0.08),
+        0 12px 32px rgba(42, 31, 21, 0.1);
+      position: relative;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .postcard:nth-child(1) { transform: rotate(-2deg); }
+    .postcard:nth-child(2) { transform: rotate(1.5deg); margin-top: 1.5rem; }
+    .postcard:nth-child(3) { transform: rotate(-1deg); }
+    .postcard:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.02);
+    }
+    /* stamp */
+    .postcard::before {
+      content: '';
+      position: absolute;
+      top: 1rem; right: 1rem;
+      width: 46px; height: 56px;
+      background:
+        linear-gradient(var(--red), var(--red));
+      border-radius: 4px;
+      opacity: 0.9;
+      mask-image: radial-gradient(circle at 4px 4px, transparent 3px, #000 3.5px);
+      mask-size: 8px 8px;
+      -webkit-mask-image: radial-gradient(circle at 4px 4px, transparent 3px, #000 3.5px);
+      -webkit-mask-size: 8px 8px;
+    }
+    .postcard-num {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(3.2rem, 7vw, 5rem);
+      line-height: 0.9;
+      margin-bottom: 1rem;
+    }
+    .postcard:nth-child(1) .postcard-num { color: var(--red); }
+    .postcard:nth-child(2) .postcard-num { color: var(--leaf); }
+    .postcard:nth-child(3) .postcard-num { color: var(--lavender); }
+    .postcard-line {
+      height: 2px;
+      background: var(--paper-3);
+      width: 50%;
+      margin-bottom: 1rem;
+    }
+    .postcard-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    /* ====== PROCESS ====== */
+    .process {
+      padding: clamp(5rem, 10vw, 8rem) 0;
+      background: var(--ink);
+      color: var(--paper);
+      position: relative;
+      overflow: hidden;
+    }
+    .process::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: var(--red);
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.25;
+      top: -100px; right: -100px;
+    }
+    .process .sec-title { color: var(--paper); }
+    .process .sec-title em { color: var(--ochre); }
+    .process .sec-sub { color: rgba(253, 248, 240, 0.6); }
+    .process .sec-label { color: var(--ochre); }
+    .process .sec-label::before { background: var(--ochre); }
+
+    .process-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .process-step {
+      padding: 2rem 1.8rem;
+      background: rgba(253, 248, 240, 0.03);
+      border: 1px solid rgba(253, 248, 240, 0.1);
+      border-radius: 14px;
+      position: relative;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .process-step:hover {
+      background: rgba(253, 248, 240, 0.06);
+      border-color: rgba(253, 248, 240, 0.2);
+    }
+    .process-num {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 3.2rem;
+      color: var(--ochre);
+      line-height: 0.9;
+      margin-bottom: 1.2rem;
+    }
+    .process-step h3 {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+    }
+    .process-step p {
+      font-size: 0.88rem;
+      color: rgba(253, 248, 240, 0.6);
+      line-height: 1.7;
+    }
+
+    /* ====== CTA (envelope) ====== */
+    .cta {
+      padding: clamp(5rem, 10vw, 9rem) 0;
+      background: var(--paper-3);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: var(--leaf);
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      top: 10%; left: -100px;
+    }
+    .envelope {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+      position: relative;
+      box-shadow:
+        0 4px 8px rgba(42, 31, 21, 0.08),
+        0 20px 50px rgba(42, 31, 21, 0.15),
+        0 40px 100px rgba(42, 31, 21, 0.1);
+      text-align: center;
+      transform: rotate(-1deg);
+    }
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 200px; height: 30px;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--ochre) 0 10px,
+        #e6a833 10px 20px
+      );
+      opacity: 0.8;
+      box-shadow: 0 2px 6px rgba(42, 31, 21, 0.2);
+    }
+    .envelope .sec-label { justify-content: center; }
+    .envelope h2.display {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      line-height: 1.02;
+      margin-bottom: 1.4rem;
+    }
+    .envelope h2 em { font-style: italic; color: var(--red); }
+    .envelope p {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+    }
+
+    /* ====== FOOTER ====== */
+    .footer {
+      background: var(--paper);
+      padding: 4rem 0 2.2rem;
+      border-top: 1px dashed rgba(42, 31, 21, 0.25);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 900;
+      font-size: 1.9rem;
+      line-height: 1;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .footer-brand-dot {
+      width: 12px; height: 12px;
+      background: var(--red);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .footer-note {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      max-width: 260px;
+      line-height: 1.7;
+    }
+    .footer-col h5 {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.55rem; }
+    .footer-col a {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+    .footer-col a:hover { color: var(--red); }
+    .footer-copy {
+      border-top: 1px dashed rgba(42, 31, 21, 0.2);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-mute);
+    }
+
+    /* ====== REVEAL ====== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.on { opacity: 1; transform: translateY(0); }
+    .reveal.d1 { transition-delay: 0.1s; }
+    .reveal.d2 { transition-delay: 0.2s; }
+    .reveal.d3 { transition-delay: 0.3s; }
+    .reveal.d4 { transition-delay: 0.4s; }
+    .reveal.d5 { transition-delay: 0.5s; }
+    .reveal.d6 { transition-delay: 0.6s; }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .paper-stack { max-width: 420px; margin: 0 auto; }
+      .svc-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-list { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .svc-grid { grid-template-columns: 1fr; }
+      .svc-card { transform: rotate(0) !important; }
+      .stats-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .postcard { transform: rotate(0) !important; margin-top: 0 !important; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .envelope { transform: rotate(0); padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Glowna nawigacja">
+    <div class="wrap nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-dot"></span>
+        Papier&amp;Nitka
+      </a>
+      <ul class="nav-links">
+        <li><a href="#uslugi">Uslugi</a></li>
+        <li><a href="#proces">Proces</a></li>
+        <li><a href="#kontakt">Zamowienie</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-label reveal">Introligatornia rzemieslnicza &middot; Torun</div>
+        <h1 class="display reveal d1">
+          <span class="row1">Ksiazki i oprawy</span>
+          <span class="row2">
+            rzemieslniczo
+            <svg viewBox="0 0 300 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M5 12 C 50 2, 100 18, 150 10 S 250 2, 295 12"/></svg>
+          </span>
+          <span class="row3">dopracowane</span>
+        </h1>
+        <p class="hero-sub reveal d2">
+          Oprawiamy ksiazki, dyplomy, albumy i portfolio. Skóra kozia, plotno introligatorskie, zlocenia na prawdziwym zlocie.
+        </p>
+        <div class="hero-ctas reveal d3">
+          <a href="#uslugi" class="btn-primary">
+            Zobacz realizacje
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#kontakt" class="btn-secondary">
+            Skontaktuj sie
+          </a>
+        </div>
+      </div>
+
+      <div class="paper-stack reveal d2" aria-hidden="true">
+        <div class="paper-layer l1"></div>
+        <div class="paper-layer l2"></div>
+        <div class="paper-layer l3">
+          <div>
+            <div style="font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);">Est. 1998</div>
+          </div>
+          <div>
+            <div class="big-num">47<em style="font-size: 0.4em; font-style: italic;">+</em></div>
+            <div class="line"></div>
+            <div class="sub">Wiazek rocznie</div>
+          </div>
+        </div>
+        <div class="tape t1"></div>
+        <div class="tape t2"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SQUIGGLE DIVIDER -->
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M 0 20 Q 40 5 80 20 T 160 20 T 240 20 T 320 20 T 400 20 T 480 20 T 560 20 T 640 20 T 720 20 T 800 20 T 880 20 T 960 20 T 1040 20 T 1120 20 T 1200 20"/>
+    </svg>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="uslugi">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label reveal">Co robimy</div>
+        <h2 class="sec-title display reveal d1">
+          Nasze <em>uslugi</em>
+        </h2>
+        <p class="sec-sub reveal d2">
+          Od papieru do gotowego tomu &mdash; kazdy etap z dbaloscia o detal. Robimy od reki.
+        </p>
+      </div>
+
+      <div class="svc-grid">
+        <article class="svc-card reveal d1">
+          <span class="svc-num">01</span>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Oprawa skorzana</h3>
+          <p>Oprawy z kozy naturalnej, barania wyprawiana. Zlocenia recznie prasowane. Dla bibliotek i kolekcjonerow.</p>
+        </article>
+        <article class="svc-card reveal d2">
+          <span class="svc-num">02</span>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+          </div>
+          <h3>Oprawa plotenna</h3>
+          <p>Plotno introligatorskie w 40 kolorach. Dla ksiazek, albumow i portfolio. Trzymaja sie 100 lat.</p>
+        </article>
+        <article class="svc-card reveal d3">
+          <span class="svc-num">03</span>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+          </div>
+          <h3>Pudelka archivalne</h3>
+          <p>Pudelka z tektury bezkwasowej na starodruki, fotografie, pamiatki. Na wymiar, z okienkami.</p>
+        </article>
+        <article class="svc-card reveal d4">
+          <span class="svc-num">04</span>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3>Renowacja ksiazek</h3>
+          <p>Naprawa grzbietow, uzupelnianie brakow, czyszczenie kart. Dla starodrukow XIX-XX w.</p>
+        </article>
+        <article class="svc-card reveal d5">
+          <span class="svc-num">05</span>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 6.9 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
+          </div>
+          <h3>Druk cyfrowy premium</h3>
+          <p>Riso, letterpress, wysoka gramatura. Zaproszenia, vizytówki, plakaty limitowane.</p>
+        </article>
+        <article class="svc-card reveal d6">
+          <span class="svc-num">06</span>
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 7h6l-9 13 3-10H5l8-10z"/></svg>
+          </div>
+          <h3>Oprawa na zamowienie</h3>
+          <p>Portfolio artystyczne, dyplomy, ksiegi pamiatkowe. Od pojedynczego egzemplarza po serie 50.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M 0 20 Q 40 35 80 20 T 160 20 T 240 20 T 320 20 T 400 20 T 480 20 T 560 20 T 640 20 T 720 20 T 800 20 T 880 20 T 960 20 T 1040 20 T 1120 20 T 1200 20"/>
+    </svg>
+  </div>
+
+  <!-- STATS POSTCARDS -->
+  <section class="stats">
+    <div class="wrap">
+      <div class="sec-head" style="text-align: center; margin: 0 auto 4rem;">
+        <div class="sec-label reveal" style="justify-content: center;">Nasze wyniki</div>
+        <h2 class="sec-title display reveal d1">
+          Liczby <em>mowia</em> same za siebie
+        </h2>
+      </div>
+
+      <div class="stats-grid">
+        <div class="postcard reveal d1">
+          <div class="postcard-num">9200+</div>
+          <div class="postcard-line"></div>
+          <div class="postcard-label">Zrealizowanych wiazek</div>
+        </div>
+        <div class="postcard reveal d2">
+          <div class="postcard-num">28</div>
+          <div class="postcard-line"></div>
+          <div class="postcard-label">Lat praktyki rzemieslniczej</div>
+        </div>
+        <div class="postcard reveal d3">
+          <div class="postcard-num">14 dni</div>
+          <div class="postcard-line"></div>
+          <div class="postcard-label">Sredni czas wiazki</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="proces">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label reveal">Jak pracujemy</div>
+        <h2 class="sec-title display reveal d1">Nasz <em>proces</em></h2>
+        <p class="sec-sub reveal d2">
+          Sprawdzony rytm pracy, ktory gwarantuje jakosc archiwalnych tomow.
+        </p>
+      </div>
+
+      <div class="process-list">
+        <div class="process-step reveal d1">
+          <div class="process-num">01</div>
+          <h3>Konsultacja</h3>
+          <p>Rozmawiamy o przeznaczeniu oprawy, wyborze materialu i formatu. Oglądamy kodeksy w warsztacie.</p>
+        </div>
+        <div class="process-step reveal d2">
+          <div class="process-num">02</div>
+          <h3>Projekt</h3>
+          <p>Wybor oprawy, skóry, plotna, kolorow zlocen. Szkic na papierze, akceptacja na podpisie.</p>
+        </div>
+        <div class="process-step reveal d3">
+          <div class="process-num">03</div>
+          <h3>Rekodzielo</h3>
+          <p>Oprawianie recznie: szycie grzbietu, klejenie, zlocenie. 8-14 dni w zaleznosci od zakresu.</p>
+        </div>
+        <div class="process-step reveal d4">
+          <div class="process-num">04</div>
+          <h3>Odbior</h3>
+          <p>Odbior osobisty w warsztacie lub wysylka kurierem. Gwarancja trwalosci na 100 lat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA ENVELOPE -->
+  <section class="cta" id="kontakt">
+    <div class="wrap">
+      <div class="envelope reveal">
+        <div class="sec-label">Napisz do nas</div>
+        <h2 class="display">
+          Oprawmy cos <em>razem</em>
+        </h2>
+        <p>
+          Masz ksiazke do oprawy albo pomysl na prezent? Przyjdz do warsztatu lub wyslij zdjecia.
+        </p>
+        <a href="mailto:warsztat@papier-nitka.pl" class="btn-primary">
+          Napisz do nas
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M22 4L11 15M22 4l-7 18-4-9-9-4 20-5z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="footer-brand-dot"></span>
+            Papier&amp;Nitka
+          </div>
+          <p class="footer-note">Introligatornia rzemieslnicza z Torunia. Oprawy ksiazkowe od 1998 roku.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Uslugi</h5>
+          <ul>
+            <li><a href="#">Oprawy</a></li>
+            <li><a href="#">Druk</a></li>
+            <li><a href="#">Renowacja</a></li>
+            <li><a href="#">Portfolio</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Warsztat</h5>
+          <ul>
+            <li><a href="#">Portfolio</a></li>
+            <li><a href="#">Proces</a></li>
+            <li><a href="#">Kontakt</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Kontakt</h5>
+          <ul>
+            <li><a href="mailto:warsztat@papier-nitka.pl">warsztat@papier-nitka.pl</a></li>
+            <li><a href="#">+48 500 000 000</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 1998&ndash;2026 Introligatornia Papier &amp; Nitka. Wszystkie prawa zastrzezone. Torun, Polska.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var reveals = document.querySelectorAll('.reveal');
+      if (!reveals.length || !('IntersectionObserver' in window)) {
+        reveals.forEach(function(el) { el.classList.add('on'); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('on');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+      reveals.forEach(function(el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

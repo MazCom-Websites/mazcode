@@ -1,0 +1,154 @@
+[
+  {
+    "id": "01-cyberdeck",
+    "name": "Cyberdeck Terminal",
+    "viz_url": "/viz/01-cyberdeck.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/01-cyberdeck-desktop.webp"
+    }
+  },
+  {
+    "id": "02-liquid-iridescent",
+    "name": "Liquid Iridescent",
+    "viz_url": "/viz/02-liquid-iridescent.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/02-liquid-iridescent-desktop.webp"
+    }
+  },
+  {
+    "id": "03-brutalist-grid",
+    "name": "Brutalist Grid",
+    "viz_url": "/viz/03-brutalist-grid.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/03-brutalist-grid-desktop.webp"
+    }
+  },
+  {
+    "id": "04-deep-space",
+    "name": "Deep Space",
+    "viz_url": "/viz/04-deep-space.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/04-deep-space-desktop.webp"
+    }
+  },
+  {
+    "id": "05-neo-noir",
+    "name": "05-neo-noir",
+    "viz_url": "/viz/05-neo-noir.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/05-neo-noir-desktop.webp"
+    }
+  },
+  {
+    "id": "06-organic-flow",
+    "name": "06-organic-flow",
+    "viz_url": "/viz/06-organic-flow.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/06-organic-flow-desktop.webp"
+    }
+  },
+  {
+    "id": "07-swiss-grid",
+    "name": "07-swiss-grid",
+    "viz_url": "/viz/07-swiss-grid.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/07-swiss-grid-desktop.webp"
+    }
+  },
+  {
+    "id": "08-retro-arcade",
+    "name": "08-retro-arcade",
+    "viz_url": "/viz/08-retro-arcade.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/08-retro-arcade-desktop.webp"
+    }
+  },
+  {
+    "id": "09-editorial",
+    "name": "09-editorial",
+    "viz_url": "/viz/09-editorial.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/09-editorial-desktop.webp"
+    }
+  },
+  {
+    "id": "10-glassmorphism",
+    "name": "10-glassmorphism",
+    "viz_url": "/viz/10-glassmorphism.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/10-glassmorphism-desktop.webp"
+    }
+  },
+  {
+    "id": "11-art-deco",
+    "name": "11-art-deco",
+    "viz_url": "/viz/11-art-deco.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/11-art-deco-desktop.webp"
+    }
+  },
+  {
+    "id": "12-vaporwave",
+    "name": "12-vaporwave",
+    "viz_url": "/viz/12-vaporwave.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/12-vaporwave-desktop.webp"
+    }
+  },
+  {
+    "id": "13-nordic-calm",
+    "name": "13-nordic-calm",
+    "viz_url": "/viz/13-nordic-calm.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/13-nordic-calm-desktop.webp"
+    }
+  },
+  {
+    "id": "14-industrial",
+    "name": "14-industrial",
+    "viz_url": "/viz/14-industrial.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/14-industrial-desktop.webp"
+    }
+  },
+  {
+    "id": "15-tropical-bold",
+    "name": "15-tropical-bold",
+    "viz_url": "/viz/15-tropical-bold.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/15-tropical-bold-desktop.webp"
+    }
+  },
+  {
+    "id": "16-gradient-mesh",
+    "name": "16-gradient-mesh",
+    "viz_url": "/viz/16-gradient-mesh.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/16-gradient-mesh-desktop.webp"
+    }
+  },
+  {
+    "id": "17-paper-craft",
+    "name": "17-paper-craft",
+    "viz_url": "/viz/17-paper-craft.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/17-paper-craft-desktop.webp"
+    }
+  },
+  {
+    "id": "18-monochrome-lux",
+    "name": "18-monochrome-lux",
+    "viz_url": "/viz/18-monochrome-lux.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/18-monochrome-lux-desktop.webp"
+    }
+  },
+  {
+    "id": "19-neon-tokyo",
+    "name": "19-neon-tokyo",
+    "viz_url": "/viz/19-neon-tokyo.html",
+    "screenshots": {
+      "desktop": "/screenshots/viz/19-neon-tokyo-desktop.webp"
+    }
+  }
+]

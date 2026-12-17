@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Chronos — Jubiler &amp; Zegarmistrz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,900;1,9..144,300;1,9..144,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --white: #ffffff;
+      --black: #0a0a0a;
+      --page: #f5f5f5;
+      --gray: #737373;
+      --gray-mid: #a3a3a3;
+      --gray-soft: #d4d4d4;
+      --hair: rgba(10, 10, 10, 0.12);
+      --hair-light: rgba(10, 10, 10, 0.06);
+    }
+
+    ::selection { background: var(--black); color: var(--white); }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: 'Inter', 'Helvetica Neue', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 1.75;
+      letter-spacing: -0.005em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .display {
+      font-family: 'Fraunces', 'Times New Roman', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 0.88;
+    }
+    .display-light {
+      font-family: 'Fraunces', 'Times New Roman', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+    }
+    .italic { font-style: italic; }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 4vw, 3rem);
+    }
+    .narrow {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 1.5px solid var(--black);
+      outline-offset: 4px;
+    }
+
+    /* Small caps metadata */
+    .meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gray);
+    }
+    .meta-black { color: var(--black); }
+    .meta-white { color: rgba(255, 255, 255, 0.72); }
+
+    .hair {
+      height: 0;
+      border: none;
+      border-top: 1px solid var(--hair);
+      width: 100%;
+    }
+
+    /* ====== MASTHEAD NAV ====== */
+    .masthead {
+      padding: 2rem 0 1rem;
+      border-bottom: 1px solid var(--hair);
+    }
+    .masthead-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 2rem;
+    }
+    .masthead-left { justify-self: start; }
+    .masthead-logo {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      text-decoration: none;
+    }
+    .masthead-tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 0.3rem;
+    }
+    .masthead-date {
+      text-align: center;
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--gray);
+    }
+    .masthead-links {
+      justify-self: end;
+      list-style: none;
+      display: flex;
+      gap: 2.2rem;
+    }
+    .masthead-links a {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .masthead-links a:hover { color: var(--gray); }
+
+    /* Sub-nav with issue number */
+    .subnav {
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--hair);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    .subnav-left, .subnav-right {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    /* ====== HERO (massive masthead) ====== */
+    .hero {
+      padding: clamp(6rem, 14vw, 12rem) 0 clamp(5rem, 10vw, 9rem);
+      border-bottom: 1px solid var(--hair);
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--hair);
+    }
+    .hero-eyebrow .num {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.4rem;
+      color: var(--black);
+    }
+    .hero h1.display {
+      font-size: clamp(4.5rem, 17vw, 14rem);
+      color: var(--black);
+      margin-bottom: 0;
+    }
+    .hero h1 .row1 { display: block; font-weight: 300; letter-spacing: -0.03em; font-style: italic; }
+    .hero h1 .row2 { display: block; font-weight: 900; }
+    .hero h1 .row3 { display: block; font-weight: 300; font-style: italic; letter-spacing: -0.03em; }
+
+    .hero-footer {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: end;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--hair);
+    }
+    .hero-standfirst {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      color: var(--black);
+      max-width: 480px;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+    }
+    .hero-standfirst::first-letter {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-style: normal;
+      font-size: 3.6em;
+      float: left;
+      line-height: 0.8;
+      margin: 0.08em 0.08em 0 0;
+    }
+    .hero-byline .meta { display: block; }
+    .hero-byline .name {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--black);
+      margin-top: 0.25rem;
+    }
+    .hero-cta-link {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--black);
+      text-decoration: none;
+      border-bottom: 1px solid var(--black);
+      padding-bottom: 0.25rem;
+      white-space: nowrap;
+      transition: opacity 0.3s;
+    }
+    .hero-cta-link:hover { opacity: 0.5; }
+    .hero-cta-link::after {
+      content: ' \2192';
+      font-style: normal;
+    }
+
+    /* Decorative ornament */
+    .ornament {
+      text-align: center;
+      padding: 3rem 0;
+    }
+    .ornament svg {
+      width: 80px;
+      height: 24px;
+      color: var(--black);
+    }
+
+    /* ====== SECTION HEADER ====== */
+    .sec-head {
+      padding: clamp(6rem, 12vw, 10rem) 0 4rem;
+    }
+    .sec-head-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .sec-head-meta .num {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 3.5rem;
+      color: var(--black);
+      line-height: 0.9;
+      margin-bottom: 0.6rem;
+    }
+    .sec-head-meta .label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray);
+      font-weight: 500;
+    }
+    .sec-title.display-light {
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      color: var(--black);
+      line-height: 0.96;
+      margin-bottom: 1.8rem;
+    }
+    .sec-title em { font-style: italic; font-weight: 900; }
+    .sec-title strong { font-weight: 900; }
+    .sec-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 540px;
+      line-height: 1.75;
+      font-weight: 400;
+    }
+
+    /* ====== SERVICES (editorial list) ====== */
+    .services {
+      padding: 0 0 clamp(6rem, 12vw, 10rem);
+    }
+    .svc-list {
+      border-top: 1px solid var(--black);
+    }
+    .svc-item {
+      display: grid;
+      grid-template-columns: auto 1fr 0.9fr auto;
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: center;
+      padding: clamp(1.8rem, 4vw, 2.6rem) 0;
+      border-bottom: 1px solid var(--hair);
+      text-decoration: none;
+      color: var(--black);
+      transition: padding 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    .svc-item:hover {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+    .svc-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 0;
+      background: var(--black);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .svc-item:hover::before { width: 4px; }
+    .svc-num {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.3rem;
+      color: var(--gray);
+      min-width: 2.5rem;
+      transition: color 0.3s;
+    }
+    .svc-item:hover .svc-num { color: var(--black); }
+    .svc-title {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 300;
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .svc-title em {
+      font-style: italic;
+      font-weight: 900;
+    }
+    .svc-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 320px;
+    }
+    .svc-arrow {
+      font-family: 'Fraunces', serif;
+      font-size: 1.4rem;
+      color: var(--black);
+      opacity: 0.3;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .svc-item:hover .svc-arrow {
+      opacity: 1;
+      transform: translateX(6px);
+    }
+
+    /* ====== STATS (page spread) ====== */
+    .stats {
+      padding: clamp(6rem, 12vw, 10rem) 0;
+      background: var(--page);
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--black);
+      border-bottom: 1px solid var(--black);
+    }
+    .stat-col {
+      padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 3vw, 2.5rem);
+      text-align: center;
+      position: relative;
+    }
+    .stat-col:not(:last-child) {
+      border-right: 1px solid var(--hair);
+    }
+    .stat-col .meta {
+      display: block;
+      margin-bottom: 1.8rem;
+    }
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 300;
+      font-size: clamp(4rem, 11vw, 9rem);
+      line-height: 0.85;
+      color: var(--black);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .stat-col:nth-child(2) .stat-num { font-weight: 900; font-style: normal; }
+    .stat-label {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1rem;
+      color: var(--gray);
+      line-height: 1.4;
+      max-width: 220px;
+      margin: 0 auto;
+    }
+
+    /* Stats footer */
+    .stats-footer {
+      padding-top: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    /* ====== EDITORIAL QUOTE ====== */
+    .quote {
+      padding: clamp(6rem, 12vw, 10rem) 0;
+      background: var(--black);
+      color: var(--white);
+      position: relative;
+    }
+    .quote-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 2rem;
+    }
+    .quote-mark {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: 8rem;
+      line-height: 0.5;
+      color: var(--white);
+      margin-bottom: 2.5rem;
+      display: block;
+      opacity: 0.9;
+    }
+    .quote-text {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: 'opsz' 144;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+      line-height: 1.2;
+      color: var(--white);
+      margin-bottom: 3rem;
+      letter-spacing: -0.02em;
+    }
+    .quote-text em {
+      font-weight: 900;
+      font-style: normal;
+    }
+    .quote-cite {
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 500;
+    }
+
+    /* ====== CTA FULL PAGE ====== */
+    .cta {
+      padding: clamp(8rem, 16vw, 14rem) 0 clamp(6rem, 12vw, 10rem);
+      text-align: center;
+      background: var(--white);
+    }
+    .cta-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+    }
+    .cta-eyebrow::before, .cta-eyebrow::after {
+      content: '';
+      width: 60px;
+      height: 1px;
+      background: var(--black);
+    }
+    .cta h2.display-light {
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      line-height: 0.9;
+      color: var(--black);
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+    .cta h2 em { font-style: italic; font-weight: 900; }
+    .cta h2 .big { font-weight: 900; }
+    .cta p {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+      color: var(--black);
+      max-width: 520px;
+      margin: 0 auto 4rem;
+      line-height: 1.55;
+    }
+    .cta-btn {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--black);
+      padding: 1.3rem 3rem;
+      text-decoration: none;
+      border: 1px solid var(--black);
+      transition: background 0.4s, color 0.4s;
+      min-height: 48px;
+    }
+    .cta-btn:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    /* ====== FOOTER (newspaper columns) ====== */
+    .footer {
+      background: var(--white);
+      padding: 5rem 0 2rem;
+      border-top: 1px solid var(--black);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--hair);
+    }
+    .footer-brand {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 2.6rem;
+      line-height: 1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.03em;
+    }
+    .footer-note {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--gray);
+      max-width: 280px;
+      line-height: 1.55;
+    }
+    .footer-col h5 {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.6rem; }
+    .footer-col a {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1rem;
+      color: var(--black);
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+    .footer-col a:hover { opacity: 0.5; }
+    .footer-bottom {
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom .meta { font-size: 0.6rem; letter-spacing: 0.22em; }
+
+    /* ====== REVEAL ====== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.on { opacity: 1; transform: translateY(0); }
+    .reveal.d1 { transition-delay: 0.15s; }
+    .reveal.d2 { transition-delay: 0.3s; }
+    .reveal.d3 { transition-delay: 0.45s; }
+    .reveal.d4 { transition-delay: 0.6s; }
+    .reveal.d5 { transition-delay: 0.75s; }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 1024px) {
+      .sec-head-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .svc-item { grid-template-columns: auto 1fr auto; }
+      .svc-desc { grid-column: 1 / -1; margin-top: 0.6rem; max-width: none; padding-left: 3.5rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .masthead-inner { grid-template-columns: 1fr auto; }
+      .masthead-date { display: none; }
+      .masthead-links { display: none; }
+      .hero-footer { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-col:not(:last-child) { border-right: none; border-bottom: 1px solid var(--hair); }
+      .footer-top { grid-template-columns: 1fr; }
+      .subnav-right { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="masthead-left">
+        <a href="#" class="masthead-logo">Maison Chronos</a>
+        <div class="masthead-tag">Atelier Zlotnicze</div>
+      </div>
+      <div class="masthead-date">Warszawa &mdash; Atelier od 1952</div>
+      <ul class="masthead-links">
+        <li><a href="#uslugi">Uslugi</a></li>
+        <li><a href="#rezultaty">Rezultaty</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- SUBNAV -->
+  <div class="wrap">
+    <div class="subnav">
+      <div class="subnav-left">No. MMXXVI &middot; Warszawa, Polska</div>
+      <div class="subnav-right">Issue I &middot; MMXXVI &middot; Precision in Metal</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-eyebrow reveal">
+        <span class="meta">Volume I &middot; Edition 047</span>
+        <span class="num italic">&mdash;</span>
+        <span class="meta">Ongoing feature</span>
+      </div>
+      <h1 class="display reveal d1">
+        <span class="row1">Tworzymy</span>
+        <span class="row2">bizuterie</span>
+        <span class="row3">autorska</span>
+      </h1>
+      <div class="hero-footer reveal d2">
+        <div class="hero-byline">
+          <span class="meta">Wydawca</span>
+          <span class="name italic">Maison Chronos</span>
+        </div>
+        <p class="hero-standfirst">
+          Ktora przechodzi z pokolenia na pokolenie. Laczymy tradycyjne zlotnictwo z nowoczesnym designem &mdash; kazdy egzemplarz numerowany.
+        </p>
+        <a href="#uslugi" class="hero-cta-link">Przewin w dol</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORNAMENT -->
+  <div class="ornament" aria-hidden="true">
+    <svg viewBox="0 0 80 24" fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="40" cy="12" r="3"/>
+      <line x1="0" y1="12" x2="33" y2="12"/>
+      <line x1="47" y1="12" x2="80" y2="12"/>
+      <circle cx="15" cy="12" r="1" fill="currentColor"/>
+      <circle cx="65" cy="12" r="1" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="uslugi">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-head-inner">
+          <div class="sec-head-meta reveal">
+            <div class="num italic">I.</div>
+            <span class="label">Zakres prac</span>
+          </div>
+          <div>
+            <h2 class="sec-title display-light reveal">
+              Precyzja w <em>kazdym gramie zlota</em>
+            </h2>
+            <p class="sec-sub reveal d1">
+              Laczymy tradycje z nowoczesnoscia. Kazde zamowienie traktujemy jak dzielo sztuki &mdash; od projektu, przez odlew, po recznie polerowany detal.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-list">
+        <a href="#" class="svc-item reveal">
+          <span class="svc-num">01</span>
+          <span class="svc-title display-light">Bizuteria <em>autorska</em></span>
+          <span class="svc-desc">Pierscienie, kolczyki, bransolety z zlota 585/750 i palladu 950.</span>
+          <span class="svc-arrow italic">&rarr;</span>
+        </a>
+        <a href="#" class="svc-item reveal d1">
+          <span class="svc-num">02</span>
+          <span class="svc-title display-light">Zegarki <em>szwajcarskie</em></span>
+          <span class="svc-desc">Sprzedaz, serwis, renowacja. Rolex, Patek, JLC, Omega. Certyfikowani.</span>
+          <span class="svc-arrow italic">&rarr;</span>
+        </a>
+        <a href="#" class="svc-item reveal d2">
+          <span class="svc-num">03</span>
+          <span class="svc-title display-light">Zamowienia <em>indywidualne</em></span>
+          <span class="svc-desc">Obraczki slubne, unikatowe pierscienie zareczynowe, medaliony rodzinne.</span>
+          <span class="svc-arrow italic">&rarr;</span>
+        </a>
+        <a href="#" class="svc-item reveal d3">
+          <span class="svc-num">04</span>
+          <span class="svc-title display-light">Doradztwo <em>kolekcjonerskie</em></span>
+          <span class="svc-desc">Wycena, certyfikacja, zakup i sprzedaz. Obiekty grade A+ z archiwum.</span>
+          <span class="svc-arrow italic">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" id="rezultaty">
+    <div class="wrap">
+      <div class="sec-head" style="padding-top: 0;">
+        <div class="sec-head-inner">
+          <div class="sec-head-meta reveal">
+            <div class="num italic">II.</div>
+            <span class="label">Dziedzictwo</span>
+          </div>
+          <div>
+            <h2 class="sec-title display-light reveal">
+              Liczby, ktore <em>mowia za nas</em>
+            </h2>
+            <p class="sec-sub reveal d1">
+              Trzy pokolenia zlotnikow. Kazde zamowienie to krok w naszej 74-letniej historii.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid reveal">
+        <div class="stat-col">
+          <span class="meta meta-black">Lat &mdash; w branzy</span>
+          <div class="stat-num italic">74</div>
+          <p class="stat-label">Trzy pokolenia mistrzow zlotnictwa</p>
+        </div>
+        <div class="stat-col">
+          <span class="meta meta-black">Egzemplarzy &mdash; rocznie</span>
+          <div class="stat-num">240</div>
+          <p class="stat-label">Numerowana bizuteria z naszego warsztatu</p>
+        </div>
+        <div class="stat-col">
+          <span class="meta meta-black">Tydzien &mdash; realizacja</span>
+          <div class="stat-num italic">6</div>
+          <p class="stat-label">Tygodni od szkicu do odbioru zamowienia autorskiego</p>
+        </div>
+      </div>
+
+      <div class="stats-footer">
+        <span>Warsztat: Warszawa &middot; od 1952</span>
+        <span>Certyfikaty: AGMA &amp; Narodowa Mennica</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote">
+    <div class="quote-inner">
+      <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+      <p class="quote-text reveal">
+        Dobry zegarek pokazuje czas. <em>Wielki zegarek</em> opowiada historie &mdash; nawet jesli wisi w kieszeni trzech pokolen.
+      </p>
+      <div class="quote-cite reveal d1">Filozofia Maison Chronos &mdash; Warszawa MMXXVI</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="kontakt">
+    <div class="wrap">
+      <div class="cta-eyebrow">
+        <span class="meta meta-black">III.</span>
+        <span class="meta meta-black">Ad finem</span>
+      </div>
+      <h2 class="display-light reveal">
+        Rozpocznijmy<br>
+        <em>rozmowe</em>
+      </h2>
+      <p class="reveal d1">
+        Kazde wielkie dzielo zaczyna sie od jednego szkicu. Napisz do nas &mdash; pierwsza konsultacja w atelier bez zobowiazan.
+      </p>
+      <a href="mailto:atelier@maison-chronos.pl" class="cta-btn reveal d2">Napisz do nas</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand italic">Maison Chronos</div>
+          <p class="footer-note">Atelier zlotnicze z Warszawy. Trzy pokolenia mistrzow zlotnictwa, od 1952 roku.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Atelier</h5>
+          <ul>
+            <li><a href="#">O nas</a></li>
+            <li><a href="#">Filozofia</a></li>
+            <li><a href="#">Projekty</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Kontakt</h5>
+          <ul>
+            <li><a href="mailto:atelier@maison-chronos.pl">atelier@maison-chronos.pl</a></li>
+            <li><a href="#">+48 500 000 000</a></li>
+            <li><a href="#">Warszawa, Polska</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Social</h5>
+          <ul>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Dribbble</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="meta">&copy; MMXXVI Maison Chronos &middot; All rights reserved</span>
+        <span class="meta">Set in Fraunces &amp; Inter</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var reveals = document.querySelectorAll('.reveal');
+      if (!reveals.length || !('IntersectionObserver' in window)) {
+        reveals.forEach(function(el) { el.classList.add('on'); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('on');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
+      reveals.forEach(function(el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
